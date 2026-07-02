@@ -6,250 +6,381 @@
 <title>FY Studio | Words Capture Emotions</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
 <style>
+/* --- Reset & Base Styles --- */
 *{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body{
-    background:#050505;
-    color:white;
-    font-family:'Poppins',sans-serif;
-    overflow-x:hidden;
+    background: #050505;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
 }
 
+/* --- Floating Notice Banner --- */
+.floating-notice {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(10, 10, 10, 0.95);
+    border-bottom: 1px solid #ff3333;
+    color: #ff3333;
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    z-index: 9999;
+    box-shadow: 0 4px 15px rgba(255, 51, 51, 0.2);
+}
+
+.floating-notice i {
+    margin-right: 8px;
+}
+
+/* --- Header Section --- */
 header{
-    height:100vh;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    text-align:center;
-    background:linear-gradient(rgba(0,0,0,.8),rgba(0,0,0,.9));
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px; /* Added offset so floating notice doesn't overlap logo */
+    background: linear-gradient(rgba(0,0,0,.8), rgba(0,0,0,.9));
 }
 
 .logo{
-    width:300px;
-    max-width:80%;
-    margin-bottom:30px;
-    filter:drop-shadow(0 0 20px rgba(255,215,0,.3));
-    animation:fadeIn 2s ease;
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    margin-bottom: 30px;
+    filter: drop-shadow(0 0 20px rgba(255,215,0,.3));
+    animation: fadeIn 2s ease;
 }
 
 h1{
-    font-family:'Cinzel',serif;
-    font-size:4rem;
-    color:#d4af37;
-    letter-spacing:8px;
+    font-family: 'Cinzel', serif;
+    font-size: 2.5rem; /* Scaled down for mobile first */
+    color: #d4af37;
+    letter-spacing: 4px;
+    line-height: 1.2;
 }
 
 .tagline{
-    margin-top:15px;
-    font-size:1.2rem;
-    letter-spacing:4px;
-    color:#c9b27a;
+    margin-top: 15px;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    color: #c9b27a;
 }
 
 .btn{
-    margin-top:40px;
-    padding:15px 40px;
-    background:#d4af37;
-    color:black;
-    text-decoration:none;
-    border-radius:30px;
-    font-weight:bold;
-    transition:0.3s;
+    margin-top: 40px;
+    padding: 15px 40px;
+    background: #d4af37;
+    color: black;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: 0.3s;
+    display: inline-block;
 }
 
 .btn:hover{
-    transform:scale(1.08);
-    box-shadow:0 0 20px #d4af37;
+    transform: scale(1.08);
+    box-shadow: 0 0 20px #d4af37;
 }
 
+/* --- Main Layout Sections --- */
 section{
-    padding:100px 10%;
+    padding: 60px 5%; /* Adaptive padding for mobile */
 }
 
 .section-title{
-    font-family:'Cinzel',serif;
-    color:#d4af37;
-    text-align:center;
-    font-size:2.5rem;
-    margin-bottom:50px;
+    font-family: 'Cinzel', serif;
+    color: #d4af37;
+    text-align: center;
+    font-size: 2rem;
+    margin: 40px 0 30px 0;
 }
 
 .about{
-    text-align:center;
-    line-height:1.8;
-    font-size:1.1rem;
-    color:#ddd;
+    text-align: center;
+    line-height: 1.8;
+    font-size: 1rem;
+    color: #ddd;
+    max-width: 800px;
+    margin: 0 auto 30px auto;
 }
 
+/* Responsive Image Containers */
+.img-center-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 20px 0;
+}
+
+.img-responsive {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* --- Services Grid --- */
 .cards{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:30px;
+    display: grid;
+    grid-template-columns: 1fr; /* Stacked on mobile */
+    gap: 20px;
 }
 
 .card{
-    background:#111;
-    padding:30px;
-    border:1px solid #333;
-    border-radius:15px;
-    transition:.3s;
+    background: #111;
+    padding: 25px;
+    border: 1px solid #333;
+    border-radius: 15px;
+    transition: .3s;
 }
 
-
 .card:hover{
-    transform:translateY(-10px);
-    border-color:#d4af37;
-    box-shadow:0 0 20px rgba(212,175,55,.3);
+    transform: translateY(-5px);
+    border-color: #d4af37;
+    box-shadow: 0 0 20px rgba(212,175,55,.3);
 }
 
 .card h3{
-    color:#d4af37;
-    margin-bottom:15px;
+    color: #d4af37;
+    margin-bottom: 15px;
 }
 
+/* --- Projects Section --- */
+.video-container {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto 30px auto;
+}
+
+.video-container video {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+/* Dual Column Project Images */
+.project-images-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Stacked on mobile */
+    gap: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.project-images-grid img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+/* --- Creator / Instagram Buttons --- */
+.creators-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.instagram-btn {
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 16px;
+    border-radius: 30px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.2s;
+    width: 100%;
+    max-width: 250px;
+    justify-content: center;
+}
+
+.instagram-btn:hover {
+    transform: scale(1.05);
+}
+
+/* --- Footer --- */
 footer{
-    text-align:center;
-    padding:30px;
-    border-top:1px solid #222;
-    color:#aaa;
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid #222;
+    color: #aaa;
+    font-size: 0.9rem;
 }
 
+/* --- Keyframes --- */
 @keyframes fadeIn{
     from{
-        opacity:0;
-        transform:translateY(30px);
+        opacity: 0;
+        transform: translateY(30px);
     }
     to{
-        opacity:1;
-        transform:translateY(0);
+        opacity: 1;
+        transform: translateY(0);
     }
 }
-.instagram-btn {
-            background: linear-gradient(45deg,
-                #f09433,
-                #e6683c,
-                #dc2743,
-                #cc2366,
-                #bc1888);
-            color: white;
-            border: none;
-            padding: 12px 25px;
-            font-size: 18px;
-            border-radius: 30px;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            transition: transform 0.2s;
-        }
 
-        .instagram-btn:hover {
-            transform: scale(1.05);
-        }
+/* ==========================================================================
+    MEDIA QUERIES (The magic that alters layouts per device)
+   ========================================================================== */
+
+/* 📱 TABLETS (Screens wider than 600px) */
+@media screen and (min-width: 600px) {
+    h1 {
+        font-size: 3rem;
+        letter-spacing: 6px;
+    }
+    
+    .tagline {
+        font-size: 1.1rem;
+        letter-spacing: 3px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns on tablets */
+    }
+
+    .project-images-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 side-by-side images */
+    }
+    
+    .creators-section {
+        flex-direction: row; /* Layout side-by-side */
+        justify-content: center;
+        gap: 20px;
+    }
+}
+
+/* 💻 DESKTOPS (Screens wider than 992px) */
+@media screen and (min-width: 992px) {
+    section {
+        padding: 100px 10%; /* More generous padding */
+    }
+
+    h1 {
+        font-size: 4rem;
+        letter-spacing: 8px;
+    }
+
+    .tagline {
+        font-size: 1.2rem;
+        letter-spacing: 4px;
+    }
+
+    .section-title {
+        font-size: 2.5rem;
+    }
+
+    .cards {
+        grid-template-columns: repeat(4, 1fr); /* 4 elegant columns for services */
+    }
+}
 </style>
 </head>
 
 <body>
 
+<!-- Floating Notice Header -->
+<div class="floating-notice">
+    <i class="fa-solid fa-circle-exclamation"></i> <strong>Important Notice:</strong> There is a change in location. We have shifted from Mumbai to Delhi.
+</div>
+
 <header>
     <img src="WhatsApp Image 2026-07-01 at 8.50.17 PM.jpeg" alt="FY Studio Logo" class="logo">
-
     <h1>FY STUDIO</h1>
-
-    <p class="tagline">
-        SCRIPT TO SCREEN
-    </p>
-
+    <p class="tagline">SCRIPT TO SCREEN</p>
     <a href="https://www.instagram.com/reel/DaIF953hOcq/?igsh=Z201cmtyeThvenhi" class="btn">JOIN FY STUDIO</a>
 </header>
 
 <section id="about">
     <h2 class="section-title">About Us</h2>
-
     <div class="about">
         FY Studio is a creative short film production house dedicated
         to transforming stories into emotions. We believe every frame
         should speak, every word should inspire, and every film should
         leave a lasting impact.
-        ---FOCUS ON INDIE TALENT OF INDIA---
+        <br><br><strong>--- FOCUS ON INDIE TALENT OF INDIA ---</strong>
     </div>
 
-    <center><img src="WhatsApp_Image_2026-07-01_at_10.19.25_PM__1_-removebg-preview.png" HEIGHT="500" WIDTH="600"></center>
+    <div class="img-center-container">
+        <img src="WhatsApp_Image_2026-07-01_at_10.19.25_PM__1_-removebg-preview.png" alt="About Showcase" class="img-responsive" style="max-height: 500px;">
+    </div>
 </section>
 
 <section>
     <h2 class="section-title">Our Services</h2>
-
     <div class="cards">
-
         <div class="card">
             <h3>🎬 Short Films</h3>
             <p>Creating emotional and cinematic storytelling experiences.</p>
         </div>
-
         <div class="card">
             <h3>📹 Cinematography</h3>
             <p>Professional visuals with creative camera techniques.</p>
         </div>
-
         <div class="card">
             <h3>✍ Script Writing</h3>
             <p>Turning ideas and emotions into compelling stories.</p>
         </div>
-
         <div class="card">
             <h3>🎞 Video Editing</h3>
             <p>High-quality editing, color grading, and post-production.</p>
         </div>
-
     </div>
 
-     <br><h2 class="section-title">Our Projects</h2>
-
+    <h2 class="section-title">Our Projects</h2>
     
-   <center> <video width="800" height="450" controls>
-        <source src="0624(1).mp4" type="video/mp4">
-        
-    </video></center>
+    <div class="video-container">
+        <video controls>
+            <source src="0624(1).mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
 
-    <div class="card">
-            <h3></h3>
-            <img src="WhatsApp Image 2026-06-25 at 1.25.07 PM.jpeg" HEIGHT="500" WIDTH="400" style="margin-right: 340px;">
-
-             
-             <img src="WhatsApp Image 2026-06-21 at 7.46.19 PM.jpeg" HEIGHT="500" WIDTH="400">
-        </div>
-   
-
+    <div class="project-images-grid">
+        <img src="WhatsApp Image 2026-06-25 at 1.25.07 PM.jpeg" alt="Project Shot 1">
+        <img src="WhatsApp Image 2026-06-21 at 7.46.19 PM.jpeg" alt="Project Shot 2">
+    </div>
 </section>
 
- <BR><center><p class="tagline">
-        created by
-    </p></center>
+<section style="padding-top: 0; padding-bottom: 40px;">
+    <p class="tagline" style="text-align: center; margin-bottom: 20px;">CREATED BY</p>
+    
+    <div class="creators-section">
+        <button class="instagram-btn" onclick="window.open('https://www.instagram.com/ydrafts.official?igsh=MThuencxcXhnbXQ5Mg==', '_blank')">
+            <i class="fa-brands fa-instagram"></i> Y-DRAFTS
+        </button>
+        <button class="instagram-btn" onclick="window.open('https://www.instagram.com/fareed__27?igsh=eXdleTZiNmR6cm0z', '_blank')">
+            <i class="fa-brands fa-instagram"></i> FAREED
+        </button>
+    </div>
 
-<center> <button class="instagram-btn"
-            onclick="window.open('https://www.instagram.com/ydrafts.official?igsh=MThuencxcXhnbXQ5Mg==', '_blank')">
-        <i class="fa-brands fa-instagram"></i>
-        Y-DRAFTS
-    </button></center>
-   
-     
-     <BR><center> <button class="instagram-btn"
-            onclick="window.open('https://www.instagram.com/fareed__27?igsh=eXdleTZiNmR6cm0z', '_blank')">
-        <i class="fa-brands fa-instagram"></i>
-        FAREED
-    </button></center>
-
-   <center><img src="WhatsApp Image 2026-07-01 at 10.19.25 PM.jpeg" HEIGHT="300" WIDTH="300"></center>
-
+    <div class="img-center-container">
+        <img src="WhatsApp Image 2026-07-01 at 10.19.25 PM.jpeg" alt="Creator Brand" class="img-responsive" style="max-height: 300px;">
+    </div>
+</section>
 
 <footer>
     © 2026 FY Studio | SCRIPT TO SCREEN
